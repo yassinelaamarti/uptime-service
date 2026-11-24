@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Clients marocains de démonstration -->
+        <record id="demo_client_hotel_atlas" model="res.partner">
+            <field name="name">Hôtel Atlas Marrakech</field>
+            <field name="is_company" eval="True"/>
+            <field name="street">Avenue Mohammed VI</field>
+            <field name="city">Marrakech</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="phone">+212 524 40 12 34</field>
+            <field name="email">technique@hotel-atlas.ma</field>
+        </record>
+
+        <record id="demo_site_hotel_atlas_bloc_a" model="res.partner">
+            <field name="name">Toiture Bloc A - Pôle Technique</field>
+            <field name="parent_id" ref="demo_client_hotel_atlas"/>
+            <field name="type">delivery</field>
+            <field name="street">Avenue Mohammed VI - Bâtiment A</field>
+            <field name="city">Marrakech</field>
+            <field name="country_id" ref="base.ma"/>
+        </record>
+
+        <record id="demo_client_clinique_amal" model="res.partner">
+            <field name="name">Clinique Al Amal Casablanca</field>
+            <field name="is_company" eval="True"/>
+            <field name="street">Boulevard Zerktouni</field>
+            <field name="city">Casablanca</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="phone">+212 522 27 88 90</field>
+            <field name="email">maintenance@clinique-alamal.ma</field>
+        </record>
+
+        <record id="demo_site_clinique_amal_sous_sol" model="res.partner">
+            <field name="name">Sous-sol - Local Énergie</field>
+            <field name="parent_id" ref="demo_client_clinique_amal"/>
+            <field name="type">delivery</field>
+            <field name="street">Boulevard Zerktouni - Niveau -2</field>
+            <field name="city">Casablanca</field>
+            <field name="country_id" ref="base.ma"/>
+        </record>
+
+        <record id="demo_client_usine_tanger" model="res.partner">
+            <field name="name">Tanger Med Industrie SARL</field>
+            <field name="is_company" eval="True"/>
+            <field name="street">Zone Franche d'Exportation, Lot 42</field>
+            <field name="city">Tanger</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="phone">+212 539 39 11 22</field>
+            <field name="email">utilites@tangermed-ind.ma</field>
+        </record>
+
+        <record id="demo_client_supermarche_agadir" model="res.partner">
+            <field name="name">Supermarché Al Massira Agadir</field>
+            <field name="is_company" eval="True"/>
+            <field name="street">Avenue Hassan II</field>
+            <field name="city">Agadir</field>
+            <field name="country_id" ref="base.ma"/>
+            <field name="phone">+212 528 84 55 66</field>
+            <field name="email">froid@almassira-agadir.ma</field>
+        </record>
+
+        <!-- Équipements HVAC et industriels réalistes -->
+        <record id="demo_eqp_vrv_daikin" model="maintenance.equipment">
+            <field name="name">Centrale VRV Daikin REYQ20U</field>
+            <field name="category_id" ref="upt_core.upt_category_climatisation"/>
+            <field name="brand">Daikin</field>
+            <field name="model">REYQ20U</field>
+            <field name="serial_no">DK-MA-2026-001</field>
+            <field name="client_id" ref="demo_client_hotel_atlas"/>
+            <field name="site_id" ref="demo_site_hotel_atlas_bloc_a"/>
+            <field name="location">Terrasse Nord</field>
+            <field name="purchase_date">2026-01-15</field>
+            <field name="installation_date">2026-02-01</field>
+            <field name="commissioning_date">2026-02-05</field>
+            <field name="warranty_start_date">2026-02-05</field>
+            <field name="warranty_date">2028-02-05</field>
+            <field name="operating_hours">1240.0</field>
+            <field name="state">active</field>
+        </record>
+
+        <record id="demo_eqp_chiller_carrier" model="maintenance.equipment">
+            <field name="name">Groupe Eau Glacée Carrier 30XA</field>
+            <field name="category_id" ref="upt_core.upt_category_groupe_froid"/>
+            <field name="brand">Carrier</field>
+            <field name="model">30XA-452</field>
+            <field name="serial_no">CR-MA-2024-014</field>
+            <field name="client_id" ref="demo_client_supermarche_agadir"/>
+            <field name="location">Local Froid Principal</field>
+            <field name="purchase_date">2024-03-10</field>
+            <field name="installation_date">2024-03-20</field>
+            <field name="commissioning_date">2024-03-25</field>
+            <field name="warranty_start_date">2024-03-25</field>
+            <field name="warranty_date">2026-03-25</field>
+            <field name="operating_hours">8450.0</field>
+            <field name="state">active</field>
+        </record>
+
+        <record id="demo_eqp_ge_caterpillar" model="maintenance.equipment">
+            <field name="name">Groupe Électrogène Caterpillar C15 (500 kVA)</field>
+            <field name="category_id" ref="upt_core.upt_category_groupe_electrogene"/>
+            <field name="brand">Caterpillar</field>
+            <field name="model">C15-500kVA</field>
+            <field name="serial_no">CAT-MA-2025-088</field>
+            <field name="client_id" ref="demo_client_clinique_amal"/>
+            <field name="site_id" ref="demo_site_clinique_amal_sous_sol"/>
+            <field name="location">Local Groupe Secours</field>
+            <field name="purchase_date">2025-06-01</field>
+            <field name="installation_date">2025-06-12</field>
+            <field name="commissioning_date">2025-06-15</field>
+            <field name="warranty_start_date">2025-06-15</field>
+            <field name="warranty_date">2026-12-10</field>
+            <field name="operating_hours">620.5</field>
+            <field name="state">active</field>
+        </record>
+
+        <record id="demo_eqp_compresseur_atlas" model="maintenance.equipment">
+            <field name="name">Compresseur à Vis Atlas Copco GA 55</field>
+            <field name="category_id" ref="upt_core.upt_category_compresseur"/>
+            <field name="brand">Atlas Copco</field>
+            <field name="model">GA 55 VSD+</field>
+            <field name="serial_no">AC-MA-2025-302</field>
+            <field name="client_id" ref="demo_client_usine_tanger"/>
+            <field name="location">Hall Compresseurs</field>
+            <field name="purchase_date">2025-02-10</field>
+            <field name="installation_date">2025-02-18</field>
+            <field name="commissioning_date">2025-02-20</field>
+            <field name="warranty_start_date">2025-02-20</field>
+            <field name="warranty_date">2027-02-20</field>
+            <field name="operating_hours">4120.0</field>
+            <field name="state">under_maintenance</field>
+        </record>
+
+        <record id="demo_eqp_pompe_grundfos" model="maintenance.equipment">
+            <field name="name">Surpresseur Grundfos Hydro MPC-E</field>
+            <field name="category_id" ref="upt_core.upt_category_pompe"/>
+            <field name="brand">Grundfos</field>
+            <field name="model">Hydro MPC-E 3 CR 15</field>
+            <field name="serial_no">GF-MA-2023-077</field>
+            <field name="client_id" ref="demo_client_hotel_atlas"/>
+            <field name="location">Local Chaufferie</field>
+            <field name="purchase_date">2023-09-01</field>
+            <field name="installation_date">2023-09-05</field>
+            <field name="commissioning_date">2023-09-10</field>
+            <field name="operating_hours">6890.0</field>
+            <field name="state">active</field>
+        </record>
+    </data>
+</odoo>

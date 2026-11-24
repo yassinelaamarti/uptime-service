@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_upt_equipment_technician,upt.equipment.technician,maintenance.model_maintenance_equipment,group_upt_technician,1,1,0,0
+access_upt_equipment_stock_user,upt.equipment.stock.user,maintenance.model_maintenance_equipment,group_upt_stock_user,1,0,0,0
+access_upt_equipment_sales_user,upt.equipment.sales.user,maintenance.model_maintenance_equipment,group_upt_sales_user,1,0,0,0
+access_upt_equipment_manager,upt.equipment.manager,maintenance.model_maintenance_equipment,group_upt_manager,1,1,1,1
+access_upt_equipment_admin,upt.equipment.admin,maintenance.model_maintenance_equipment,group_upt_admin,1,1,1,1
+access_upt_equipment_category_technician,upt.equipment.category.technician,maintenance.model_maintenance_equipment_category,group_upt_technician,1,0,0,0
+access_upt_equipment_category_stock_user,upt.equipment.category.stock.user,maintenance.model_maintenance_equipment_category,group_upt_stock_user,1,0,0,0
+access_upt_equipment_category_sales_user,upt.equipment.category.sales.user,maintenance.model_maintenance_equipment_category,group_upt_sales_user,1,0,0,0
+access_upt_equipment_category_manager,upt.equipment.category.manager,maintenance.model_maintenance_equipment_category,group_upt_manager,1,1,1,0
+access_upt_equipment_category_admin,upt.equipment.category.admin,maintenance.model_maintenance_equipment_category,group_upt_admin,1,1,1,1

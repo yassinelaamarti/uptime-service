@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Formulaire : extension de maintenance.hr_equipment_view_form -->
+    <record id="upt_equipment_view_form_inherit" model="ir.ui.view">
+        <field name="name">upt.equipment.form.inherit</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Barre d'état et transitions -->
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_activate" string="Activer" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_set_under_maintenance" string="Mettre en maintenance" type="object"
+                            invisible="state != 'active'"/>
+                    <button name="action_activate" string="Remettre en service" type="object"
+                            class="oe_highlight" invisible="state not in ('under_maintenance', 'out_of_service')"/>
+                    <button name="action_set_out_of_service" string="Hors service" type="object"
+                            invisible="state not in ('active', 'under_maintenance')"/>
+                    <button name="action_retire" string="Retirer" type="object"
+                            invisible="state == 'retired'" groups="upt_core.group_upt_manager"/>
+                    <button name="action_set_draft" string="Remettre en brouillon" type="object"
+                            invisible="state == 'draft'" groups="upt_core.group_upt_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,under_maintenance,out_of_service,retired"/>
+                </header>
+            </xpath>
+
+            <!-- Référence interne dans le titre -->
+            <xpath expr="//div[hasclass('oe_title')]/label" position="before">
+                <div class="text-muted fw-bold">
+                    <field name="code" readonly="1"/>
+                </div>
+            </xpath>
+
+            <!-- Client propriétaire et site dans le groupe principal -->
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="client_id" context="{'default_is_company': True}"/>
+                <field name="site_id" domain="[('parent_id', '=', client_id)]"
+                       context="{'default_parent_id': client_id, 'default_type': 'delivery'}"
+                       invisible="not client_id"/>
+                <field name="brand"/>
+            </xpath>
+
+            <xpath expr="//field[@name='location']" position="after">
+                <field name="operating_hours"/>
+            </xpath>
+
+            <!-- Onglet Informations produit / garantie / dates -->
+            <xpath expr="//field[@name='effective_date']" position="before">
+                <field name="purchase_date"/>
+                <field name="installation_date"/>
+                <field name="commissioning_date"/>
+            </xpath>
+
+            <xpath expr="//field[@name='warranty_date']" position="before">
+                <field name="warranty_start_date"/>
+            </xpath>
+
+            <xpath expr="//field[@name='warranty_date']" position="attributes">
+                <attribute name="string">Fin de garantie</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='warranty_date']" position="after">
+                <field name="warranty_status" widget="badge"
+                       decoration-success="warranty_status == 'valid'"
+                       decoration-danger="warranty_status == 'expired'"
+                       decoration-muted="warranty_status == 'none'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vue Liste (<list> Odoo 18) : extension de maintenance.hr_equipment_view_tree -->
+    <record id="upt_equipment_view_list_inherit" model="ir.ui.view">
+        <field name="name">upt.equipment.list.inherit</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="before">
+                <field name="code"/>
+            </xpath>
+            <xpath expr="//list/field[@name='name']" position="after">
+                <field name="client_id"/>
+                <field name="brand" optional="show"/>
+                <field name="model" optional="hide"/>
+            </xpath>
+            <xpath expr="//list/field[@name='category_id']" position="after">
+                <field name="operating_hours" optional="hide"/>
+                <field name="warranty_status" widget="badge"
+                       decoration-success="warranty_status == 'valid'"
+                       decoration-danger="warranty_status == 'expired'"
+                       decoration-muted="warranty_status == 'none'"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'under_maintenance'"
+                       decoration-danger="state == 'out_of_service'"
+                       decoration-muted="state == 'retired'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vue Recherche : extension de maintenance.hr_equipment_view_search -->
+    <record id="upt_equipment_view_search_inherit" model="ir.ui.view">
+        <field name="name">upt.equipment.search.inherit</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="code" string="Référence interne"/>
+                <field name="client_id" string="Client propriétaire"/>
+                <field name="brand" string="Marque"/>
+            </xpath>
+            <xpath expr="//filter[@name='under_maintenance']" position="after">
+                <separator/>
+                <filter string="Sous garantie" name="warranty_valid"
+                        domain="[('warranty_status', '=', 'valid')]"/>
+                <filter string="Garantie expirée" name="warranty_expired"
+                        domain="[('warranty_status', '=', 'expired')]"/>
+                <filter string="Sans garantie" name="warranty_none"
+                        domain="[('warranty_status', '=', 'none')]"/>
+                <separator/>
+                <filter string="Actifs" name="state_active"
+                        domain="[('state', '=', 'active')]"/>
+                <filter string="En maintenance" name="state_maintenance"
+                        domain="[('state', '=', 'under_maintenance')]"/>
+                <filter string="Hors service" name="state_out_of_service"
+                        domain="[('state', '=', 'out_of_service')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Client propriétaire" name="group_client"
+                        domain="[]" context="{'group_by': 'client_id'}"/>
+                <filter string="Statut garantie" name="group_warranty"
+                        domain="[]" context="{'group_by': 'warranty_status'}"/>
+                <filter string="État" name="group_state"
+                        domain="[]" context="{'group_by': 'state'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action fenêtre dédiée Uptime Service -->
+    <record id="upt_equipment_action" model="ir.actions.act_window">
+        <field name="name">Équipements clients</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouvel équipement client
+            </p>
+            <p>
+                Centralisez les fiches techniques, numéros de série, garanties et compteurs d'heures.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menus Uptime Service (en français) -->
+    <menuitem id="menu_upt_root"
+              name="Uptime Service"
+              sequence="35"
+              groups="upt_core.group_upt_technician,upt_core.group_upt_stock_user,upt_core.group_upt_sales_user"/>
+
+    <menuitem id="menu_upt_equipment"
+              name="Équipements"
+              parent="menu_upt_root"
+              action="upt_equipment_action"
+              sequence="10"/>
+
+    <menuitem id="menu_upt_clients"
+              name="Clients"
+              parent="menu_upt_root"
+              action="contacts.action_contacts"
+              sequence="20"/>
+
+    <menuitem id="menu_upt_config"
+              name="Configuration"
+              parent="menu_upt_root"
+              sequence="90"
+              groups="upt_core.group_upt_manager"/>
+
+    <menuitem id="menu_upt_equipment_categories"
+              name="Catégories d'équipements"
+              parent="menu_upt_config"
+              action="maintenance.hr_equipment_category_action"
+              sequence="10"/>
+</odoo>
