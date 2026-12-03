@@ -34,10 +34,10 @@ class MaintenanceEquipment(models.Model):
     site_id = fields.Many2one(
         comodel_name='res.partner',
         string="Site d'installation",
-        domain="[('parent_id', '=', client_id)]",
+        domain="['|', ('id', '=', client_id), ('parent_id', '=', client_id)]",
         tracking=True,
         check_company=True,
-        help="Adresse ou site du client où l'équipement est installé.",
+        help="Adresse ou site du client où l'équipement est installé (ou le client lui-même).",
     )
 
     # --- Dates du cycle de vie ---
@@ -154,12 +154,36 @@ class MaintenanceEquipment(models.Model):
     @api.onchange('client_id')
     def _onchange_client_id(self):
         """Réinitialise le site si le client change."""
-        if self.site_id and self.site_id.parent_id != self.client_id:
+        if (
+            self.site_id
+            and self.site_id != self.client_id
+            and self.site_id.parent_id != self.client_id
+        ):
             self.site_id = False
 
     # ------------------------------------------------------------------
     # Contraintes métier
     # ------------------------------------------------------------------
+    @api.constrains('site_id', 'client_id')
+    def _check_site_client_coherence(self):
+        for equipment in self:
+            if not equipment.site_id:
+                continue
+            if not equipment.client_id:
+                raise ValidationError(
+                    _("Veuillez renseigner le client propriétaire avant de définir un site d'installation.")
+                )
+            if (
+                equipment.site_id != equipment.client_id
+                and equipment.site_id.parent_id != equipment.client_id
+            ):
+                raise ValidationError(
+                    _(
+                        "Le site « %(site)s » n'appartient pas au client « %(client)s ».",
+                        site=equipment.site_id.display_name,
+                        client=equipment.client_id.display_name,
+                    )
+                )
     @api.constrains('warranty_start_date', 'warranty_date')
     def _check_warranty_dates(self):
         for equipment in self:

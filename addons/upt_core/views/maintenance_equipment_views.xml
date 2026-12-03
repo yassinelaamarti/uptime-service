@@ -36,7 +36,7 @@
             <!-- Client propriétaire et site dans le groupe principal -->
             <xpath expr="//field[@name='category_id']" position="after">
                 <field name="client_id" context="{'default_is_company': True}"/>
-                <field name="site_id" domain="[('parent_id', '=', client_id)]"
+                <field name="site_id" domain="['|', ('id', '=', client_id), ('parent_id', '=', client_id)]"
                        context="{'default_parent_id': client_id, 'default_type': 'delivery'}"
                        invisible="not client_id"/>
                 <field name="brand"/>

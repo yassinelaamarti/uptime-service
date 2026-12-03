@@ -1,6 +1,6 @@
 {
     'name': 'Uptime Service - Noyau Équipements',
-    'version': '18.0.0.1.0',
+    'version': '18.0.0.1.1',
     'category': 'Services/Maintenance',
     'summary': 'Gestion des équipements clients HVAC et industriels, garanties et sécurité',
     'description': """

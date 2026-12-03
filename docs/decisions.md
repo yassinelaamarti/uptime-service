@@ -31,3 +31,8 @@ Ce document consigne les choix techniques structurants pris face aux modules nat
 
 ## ADR-006 : Hiérarchie des groupes de sécurité dès `upt_core`
 - **Décision :** Définir les 5 groupes `group_upt_*` dès `upt_core` avec imbrication (`group_upt_technician` ⊂ `group_upt_manager` ⊂ `group_upt_admin`) et articulation explicite avec `base.group_user` et `maintenance.group_equipment_manager`, afin d'offrir un socle uniforme à tous les futurs addons.
+- **Risque accepté (v0.1.x / v0.2.0) :** `group_upt_technician` dispose du droit `perm_write=1` sur `maintenance.equipment`, ce qui lui permet techniquement de modifier tous les champs d'un équipement (y compris `client_id` ou les dates de garantie) via l'ORM ou l'interface. Ce comportement est accepté pour le MVP afin de ne pas bloquer la mise à jour terrain (compteur d'heures, état, localisation) et pourra être restreint par groupes sur les champs sensibles en version ultérieure.
+
+## ADR-007 : Stratégie Git — branche unique `main` et versions par tags
+- **Contexte :** À partir de la v0.2.0, le développement en mono-développeur/binôme avec cycle court rend la gestion multi-branches (`main` + `develop`) source de frictions inutiles.
+- **Décision :** Tout le travail s'effectue directement sur la branche unique `main`. Aucune autre branche (`develop`, `feature/*`, `fix/*`) n'est créée. Les versions livrées sont marquées par des tags Git (`v0.1.0`, `v0.2.0`, etc.) sur un état propre et testé de `main`.

@@ -64,10 +64,14 @@ class TestUptEquipment(TransactionCase):
         self.assertFalse(eq1.serial_no)
         self.assertFalse(eq2.serial_no)
 
-        self.Equipment.create({'name': 'Avec série A', 'serial_no': 'SN-TEST-001'})
+        eq3 = self.Equipment.create({'name': 'Avec série A', 'serial_no': 'SN-TEST-001'})
         with self.assertRaises(IntegrityError), mute_logger('odoo.sql_db'):
             with self.env.cr.savepoint():
                 self.Equipment.create({'name': 'Avec série B', 'serial_no': 'SN-TEST-001'})
+
+        # Normalisation également lors du write()
+        eq3.write({'serial_no': '   '})
+        self.assertFalse(eq3.serial_no)
 
     # ------------------------------------------------------------------
     # 2. Garantie : statut stocké, vérification à date, cron idempotent
@@ -114,6 +118,11 @@ class TestUptEquipment(TransactionCase):
         # Deuxième passage : aucune activité en double
         self.Equipment._cron_check_warranty_expiration(days_before=30, reference_date=ref_date)
         self.assertEqual(len(eq_expiring.activity_ids), 1)
+
+        # Passage ultérieur après expiration : statut passe à 'expired'
+        later_date = ref_date + timedelta(days=20)
+        self.Equipment._cron_check_warranty_expiration(days_before=30, reference_date=later_date)
+        self.assertEqual(eq_expiring.warranty_status, 'expired')
 
     # ------------------------------------------------------------------
     # 3. Validation des dates et compteur d'heures
@@ -179,3 +188,48 @@ class TestUptEquipment(TransactionCase):
         eq_adm = self.Equipment.with_user(self.user_admin).create({'name': 'Créé Admin'})
         eq_adm.unlink()
         self.assertFalse(eq_adm.exists())
+
+    # ------------------------------------------------------------------
+    # 5. Cohérence client / site d'installation
+    # ------------------------------------------------------------------
+    def test_07_site_client_coherence(self):
+        other_client = self.Partner.create({'name': 'Autre Client SA', 'is_company': True})
+        other_site = self.Partner.create({
+            'name': 'Site Autre Client',
+            'parent_id': other_client.id,
+            'type': 'delivery',
+        })
+
+        # Cas valides : site enfant du client OU client lui-même comme site
+        eq_child = self.Equipment.create({
+            'name': 'Équipement Site Enfant',
+            'client_id': self.client.id,
+            'site_id': self.site.id,
+        })
+        self.assertEqual(eq_child.site_id, self.site)
+
+        eq_self_site = self.Equipment.create({
+            'name': 'Équipement Client = Site',
+            'client_id': self.client.id,
+            'site_id': self.client.id,
+        })
+        self.assertEqual(eq_self_site.site_id, self.client)
+
+        # Cas invalide 1 : site appartenant à un autre client
+        with self.assertRaises(ValidationError):
+            self.Equipment.create({
+                'name': 'Site Mauvais Client',
+                'client_id': self.client.id,
+                'site_id': other_site.id,
+            })
+
+        # Cas invalide 2 : site renseigné sans client
+        with self.assertRaises(ValidationError):
+            self.Equipment.create({
+                'name': 'Site Sans Client',
+                'site_id': self.site.id,
+            })
+
+        # Cas invalide 3 : changement de client en laissant l'ancien site
+        with self.assertRaises(ValidationError):
+            eq_child.write({'client_id': other_client.id})
