@@ -31,6 +31,7 @@ Plateforme de gestion de la maintenance et du SAV d'équipements HVAC et industr
 - `upt_core` (`v0.1.1`) : équipements clients (héritage `maintenance.equipment`), catégories HVAC/industrielles, garanties (statut calculé stocké, vérification à date, cron d'alerte idempotent), cohérence site/client, sécurité (`group_upt_*`, ACL, Record Rules).
 - `upt_helpdesk` (`v0.2.0`) : tickets SAV (`TCK/YYYY/XXXX`), workflow en 8 étapes contrôlées, types configurables (dont réclamations AC-12), couverture à la date de déclaration (AC-11), double SLA ouvré (`resource.calendar`) + cron 15 min idempotent.
 - `upt_field_service` (`v0.3.0`) : interventions (`INT/YYYY/XXXX`), workflow en 5 états, planning calendrier, blocage de résolution ticket, mentions légales Maroc (ICE/RC/IF) et bon d'intervention PDF QWeb.
+- `upt_stock` (`v0.4.0-alpha`) : consommation et retour de pièces sur stock natif (AC-06), contrôle `free_qty`, devis client TVA 20 % hors garantie (AC-07), seuils de réapprovisionnement en démo.
 
 ## Documentation
 - [État d'avancement](docs/ETAT.md)

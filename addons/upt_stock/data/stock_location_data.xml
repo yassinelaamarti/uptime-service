@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Emplacement virtuel dédié à la consommation technique des interventions -->
+        <record id="stock_location_intervention_consumption" model="stock.location">
+            <field name="name">Consommation interventions</field>
+            <field name="location_id" ref="stock.stock_location_locations_virtual"/>
+            <field name="usage">inventory</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

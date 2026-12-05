@@ -50,3 +50,7 @@ flowchart TD
 - **Modèles :** `upt.intervention` (`INT/YYYY/XXXX`), `upt.intervention.type` (6 types configurables) et `upt.intervention.line` (prestations).
 - **Workflow & intégration :** 5 états (`planned` → `assigned` → `in_progress` → `completed` → `validated`) protégés dans `write()`, validation réservée à `group_upt_manager` avec diagnostic et travaux obligatoires. Blocage de `upt.ticket.action_resolve()` tant qu'une intervention liée reste non validée.
 - **Vues & rapport :** Liste, formulaire, calendrier par technicien (`planned_date`), bouton intelligent « Interventions » sur ticket, mentions légales Maroc (`company_registry` pour ICE + `upt_rc`, `upt_if`) et bon d'intervention QWeb PDF (`wkhtmltopdf`).
+
+## 7. Architecture de `upt_stock` (v0.4.0-alpha)
+- **Pièces & stock :** `upt.intervention.line` enrichi (`line_type` : prestation / pièce / retour, `product_id`, `free_qty`, `return_reason`). Contrôle de `free_qty` avant validation ; transfert unique idempotent (`picking_id`) vers « Consommation interventions », mouvement inverse (`return_picking_id`) pour les retours motivés.
+- **Devis & réapprovisionnement :** Bouton « Créer un devis » (`sale.order` brouillon, TVA 20 %) réservé aux commerciaux/managers et bloqué si couverture non facturable. Règles `stock.warehouse.orderpoint` configurées en démo.

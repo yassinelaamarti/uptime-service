@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Pièces de rechange HVAC de démonstration -->
+        <record id="demo_part_detendeur" model="product.product">
+            <field name="name">Détendeur électronique Danfoss ETS6</field>
+            <field name="default_code">PCE-DAN-ETS6</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price">1200.0</field>
+            <field name="list_price">1850.0</field>
+        </record>
+
+        <record id="demo_part_relais" model="product.product">
+            <field name="name">Relais de puissance 24V Schneider</field>
+            <field name="default_code">PCE-SCH-R24</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price">180.0</field>
+            <field name="list_price">320.0</field>
+        </record>
+
+        <record id="demo_part_filtre" model="product.product">
+            <field name="name">Filtre déshydrateur Castel 3/8</field>
+            <field name="default_code">PCE-CAS-FD38</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price">95.0</field>
+            <field name="list_price">170.0</field>
+        </record>
+
+        <record id="demo_part_sonde" model="product.product">
+            <field name="name">Sonde de température NTC IP68</field>
+            <field name="default_code">PCE-NTC-IP68</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="standard_price">140.0</field>
+            <field name="list_price">260.0</field>
+        </record>
+
+        <!-- Stock initial dans l'entrepôt principal (via inventaire natif) -->
+        <record id="demo_quant_detendeur" model="stock.quant">
+            <field name="product_id" ref="demo_part_detendeur"/>
+            <field name="inventory_quantity">5.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+        </record>
+        <record id="demo_quant_relais" model="stock.quant">
+            <field name="product_id" ref="demo_part_relais"/>
+            <field name="inventory_quantity">12.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+        </record>
+        <record id="demo_quant_filtre" model="stock.quant">
+            <field name="product_id" ref="demo_part_filtre"/>
+            <field name="inventory_quantity">20.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+        </record>
+        <record id="demo_quant_sonde" model="stock.quant">
+            <field name="product_id" ref="demo_part_sonde"/>
+            <field name="inventory_quantity">8.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+        </record>
+        <function model="stock.quant" name="action_apply_inventory">
+            <function eval="[[('id', 'in', (ref('demo_quant_detendeur'),
+                                            ref('demo_quant_relais'),
+                                            ref('demo_quant_filtre'),
+                                            ref('demo_quant_sonde')))]]" model="stock.quant" name="search"/>
+        </function>
+
+        <!-- Règles de réapprovisionnement natives (seuils min / max) -->
+        <record id="demo_orderpoint_detendeur" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="demo_part_detendeur"/>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="product_min_qty">2.0</field>
+            <field name="product_max_qty">8.0</field>
+            <field name="qty_multiple">1.0</field>
+        </record>
+        <record id="demo_orderpoint_relais" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="demo_part_relais"/>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="product_min_qty">5.0</field>
+            <field name="product_max_qty">20.0</field>
+            <field name="qty_multiple">5.0</field>
+        </record>
+
+        <!-- Ligne de pièce sur une intervention de démo en cours -->
+        <record id="demo_intervention_line_part_1" model="upt.intervention.line">
+            <field name="intervention_id" ref="upt_field_service.demo_intervention_3"/>
+            <field name="line_type">part</field>
+            <field name="product_id" ref="demo_part_detendeur"/>
+            <field name="name">Détendeur électronique Danfoss ETS6</field>
+            <field name="quantity">1.0</field>
+            <field name="unit_price">1850.0</field>
+        </record>
+    </data>
+</odoo>

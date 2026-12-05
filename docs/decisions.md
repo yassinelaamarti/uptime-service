@@ -67,3 +67,8 @@ Ce document consigne les choix techniques structurants pris face aux modules nat
 ## ADR-015 : Mentions légales Maroc sur `res.company` sans doublon `l10n_ma`
 - **Contexte :** Le bon d'intervention exige ICE, RC et IF (CdC §1.5). Après inspection de `base` et `l10n_ma` dans l'image 18.0, `l10n_ma` réutilise `res.company.company_registry` comme ICE (et dépend de `account`, non installé en `v0.3.0`).
 - **Décision :** Réutiliser `company_registry` pour l'ICE (sans créer de doublon) et ajouter uniquement `upt_rc` et `upt_if` sur `res.company`. Les mentions sont affichées sur le bon d'intervention PDF QWeb.
+
+## ADR-016 : Consommation stock par transfert unique vers emplacement virtuel dédié (`upt_stock`)
+- **Contexte :** Les interventions doivent décrémenter le stock natif sans jamais modifier les quantités directement en base (CdC §4.6).
+- **Décision :** Créer en données un emplacement virtuel `Consommation interventions` (`usage='inventory'`). Lors de `action_validate()`, un unique `stock.picking` idempotent (`picking_id`) transfère les pièces consommées depuis l'entrepôt après contrôle de `free_qty`, et un transfert retour (`return_picking_id`) réintègre les pièces défectueuses avec motif obligatoire. Les appels `sudo()` sont encadrés par un contrôle de rôle préalable et documentés.
+- **Facturation :** La création de facture directe depuis l'intervention est reportée après création du devis (`sale.order` brouillon avec TVA 20 %, validé par le commercial/comptable selon CdC §4.7). HORS CDC : génération automatique de commande d'achat depuis une intervention (non implémentée, gérée par `stock.warehouse.orderpoint` natifs).

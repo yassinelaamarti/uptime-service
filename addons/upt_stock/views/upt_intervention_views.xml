@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_intervention_view_form_stock" model="ir.ui.view">
+        <field name="name">upt.intervention.form.stock</field>
+        <field name="model">upt.intervention</field>
+        <field name="inherit_id" ref="upt_field_service.upt_intervention_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_validate']" position="after">
+                <button name="action_create_sale_order" string="Créer un devis" type="object"
+                        class="btn-primary"
+                        invisible="state != 'validated' or coverage == 'warranty' or sale_order_id"
+                        groups="upt_core.group_upt_sales_user,upt_core.group_upt_manager"/>
+            </xpath>
+
+            <xpath expr="//field[@name='location']" position="after">
+                <field name="coverage"/>
+                <field name="picking_id" invisible="not picking_id"/>
+                <field name="return_picking_id" invisible="not return_picking_id"/>
+                <field name="sale_order_id" invisible="not sale_order_id"/>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/list/field[@name='name']" position="before">
+                <field name="line_type"/>
+                <field name="product_id"
+                       required="line_type in ('part', 'return')"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="before">
+                <field name="free_qty" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='subtotal']" position="after">
+                <field name="return_reason" optional="show"
+                       required="line_type == 'return'"
+                       invisible="line_type != 'return'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
