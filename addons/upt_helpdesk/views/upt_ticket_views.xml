@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Liste (<list> Odoo 18) -->
+    <record id="upt_ticket_view_list" model="ir.ui.view">
+        <field name="name">upt.ticket.list</field>
+        <field name="model">upt.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Tickets SAV"
+                  decoration-danger="sla_status in ('late', 'breached')"
+                  decoration-warning="sla_status == 'at_risk'">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="client_id"/>
+                <field name="equipment_id"/>
+                <field name="ticket_type_id"/>
+                <field name="priority" widget="priority"/>
+                <field name="technician_id" widget="many2one_avatar_user"/>
+                <field name="coverage" widget="badge"
+                       decoration-success="coverage == 'warranty'"
+                       decoration-info="coverage == 'billable'"/>
+                <field name="sla_resolution_deadline"/>
+                <field name="sla_status" widget="badge"
+                       decoration-success="sla_status in ('ok', 'met')"
+                       decoration-warning="sla_status == 'at_risk'"
+                       decoration-danger="sla_status in ('late', 'breached')"/>
+                <field name="stage_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue Formulaire -->
+    <record id="upt_ticket_view_form" model="ir.ui.view">
+        <field name="name">upt.ticket.form</field>
+        <field name="model">upt.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Ticket SAV">
+                <header>
+                    <button name="action_qualify" string="Qualifier" type="object"
+                            class="oe_highlight" invisible="stage_code != 'new'"
+                            groups="upt_core.group_upt_manager"/>
+                    <button name="action_assign" string="Affecter" type="object"
+                            class="oe_highlight" invisible="stage_code != 'qualified'"
+                            groups="upt_core.group_upt_manager"/>
+                    <button name="action_start" string="Démarrer" type="object"
+                            class="oe_highlight"
+                            invisible="stage_code not in ('assigned', 'waiting_customer', 'waiting_parts')"/>
+                    <button name="action_wait_customer" string="Attente client" type="object"
+                            invisible="stage_code != 'in_progress'"/>
+                    <button name="action_wait_parts" string="Attente pièces" type="object"
+                            invisible="stage_code != 'in_progress'"/>
+                    <button name="action_resolve" string="Résoudre" type="object"
+                            class="oe_highlight"
+                            invisible="stage_code not in ('in_progress', 'waiting_customer', 'waiting_parts')"/>
+                    <button name="action_reopen" string="Réouvrir" type="object"
+                            invisible="stage_code != 'resolved'"/>
+                    <button name="action_close" string="Clôturer" type="object"
+                            class="oe_highlight" invisible="stage_code != 'resolved'"
+                            groups="upt_core.group_upt_manager"/>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': False}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <div class="oe_title">
+                        <div class="text-muted fw-bold">
+                            <field name="name" readonly="1"/>
+                        </div>
+                        <h1>
+                            <field name="subject" placeholder="Objet du ticket..."
+                                   readonly="stage_code == 'closed'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Demande">
+                            <field name="client_id" readonly="stage_code == 'closed'"/>
+                            <field name="equipment_id"
+                                   domain="[('client_id', '=', client_id)]"
+                                   readonly="stage_code == 'closed'"/>
+                            <field name="ticket_type_id" readonly="stage_code == 'closed'"/>
+                            <field name="is_complaint" invisible="1"/>
+                            <field name="stage_code" invisible="1"/>
+                            <field name="date_declared" readonly="stage_code == 'closed'"/>
+                            <field name="priority" widget="priority" readonly="stage_code == 'closed'"/>
+                        </group>
+                        <group string="Affectation &amp; Couverture">
+                            <field name="responsible_id" readonly="stage_code == 'closed'"/>
+                            <field name="technician_id" readonly="stage_code == 'closed'"/>
+                            <field name="is_upt_manager" invisible="1"/>
+                            <field name="coverage"
+                                   readonly="stage_code == 'closed' or not is_upt_manager"/>
+                            <field name="sla_policy_id"
+                                   readonly="stage_code == 'closed' or not is_upt_manager"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="stage_code == 'closed'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description &amp; Résolution" name="description_resolution">
+                            <group>
+                                <field name="description" readonly="stage_code == 'closed'"
+                                       placeholder="Description détaillée de la panne ou demande..."/>
+                                <field name="resolution" readonly="stage_code == 'closed'"
+                                       placeholder="Compte rendu de résolution..."/>
+                                <field name="reopen_reason"
+                                       invisible="stage_code not in ('resolved', 'in_progress')"
+                                       placeholder="Motif obligatoire si réouverture..."/>
+                            </group>
+                            <group string="Clôture &amp; Satisfaction"
+                                   invisible="stage_code not in ('resolved', 'closed')">
+                                <field name="satisfaction_rating" readonly="stage_code == 'closed'"/>
+                            </group>
+                        </page>
+                        <page string="Réclamation SAV" name="complaint_page"
+                              invisible="not is_complaint">
+                            <group>
+                                <field name="complaint_reason" readonly="stage_code == 'closed'"
+                                       placeholder="Motif détaillé de la réclamation..."/>
+                                <field name="complaint_decision" readonly="stage_code == 'closed'"/>
+                            </group>
+                        </page>
+                        <page string="SLA &amp; Suivi des délais" name="sla_page">
+                            <group>
+                                <group>
+                                    <field name="sla_status" widget="badge"
+                                           decoration-success="sla_status in ('ok', 'met')"
+                                           decoration-warning="sla_status == 'at_risk'"
+                                           decoration-danger="sla_status in ('late', 'breached')"/>
+                                    <field name="sla_response_deadline"/>
+                                    <field name="sla_resolution_deadline"/>
+                                </group>
+                                <group>
+                                    <field name="response_date"/>
+                                    <field name="resolution_date"/>
+                                    <field name="close_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Kanban (glisser-déposer désactivé : transitions par boutons uniquement) -->
+    <record id="upt_ticket_view_kanban" model="ir.ui.view">
+        <field name="name">upt.ticket.kanban</field>
+        <field name="model">upt.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" records_draggable="false" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="client_id"/>
+                <field name="priority"/>
+                <field name="sla_status"/>
+                <field name="technician_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex justify-content-between">
+                                <strong><field name="name"/></strong>
+                                <field name="priority" widget="priority"/>
+                            </div>
+                            <div class="mt-1"><field name="subject"/></div>
+                            <div class="text-muted small"><field name="client_id"/></div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <field name="sla_status" widget="badge"
+                                       decoration-success="sla_status in ('ok', 'met')"
+                                       decoration-warning="sla_status == 'at_risk'"
+                                       decoration-danger="sla_status in ('late', 'breached')"/>
+                                <field name="technician_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vue Recherche -->
+    <record id="upt_ticket_view_search" model="ir.ui.view">
+        <field name="name">upt.ticket.search</field>
+        <field name="model">upt.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher des tickets">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="client_id"/>
+                <field name="equipment_id"/>
+                <field name="technician_id"/>
+                <filter string="Mes tickets" name="my_tickets"
+                        domain="[('technician_id', '=', uid)]"/>
+                <filter string="Ouverts" name="open_tickets"
+                        domain="[('stage_id.is_closed', '=', False)]"/>
+                <separator/>
+                <filter string="À risque" name="sla_at_risk"
+                        domain="[('sla_status', '=', 'at_risk')]"/>
+                <filter string="En retard" name="sla_late"
+                        domain="[('sla_status', '=', 'late')]"/>
+                <separator/>
+                <filter string="Réclamations" name="complaints"
+                        domain="[('ticket_type_id.is_complaint', '=', True)]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter string="Étape" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Priorité" name="group_priority" context="{'group_by': 'priority'}"/>
+                    <filter string="Technicien" name="group_technician" context="{'group_by': 'technician_id'}"/>
+                    <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
+                    <filter string="Couverture" name="group_coverage" context="{'group_by': 'coverage'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="upt_ticket_action" model="ir.actions.act_window">
+        <field name="name">Tickets SAV</field>
+        <field name="res_model">upt.ticket</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open_tickets': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un ticket SAV ou d'intervention
+            </p>
+            <p>
+                Suivez les pannes, réclamations, couvertures et délais SLA de vos équipements clients.
+            </p>
+        </field>
+    </record>
+</odoo>

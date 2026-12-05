@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_sla_policy_view_list" model="ir.ui.view">
+        <field name="name">upt.sla.policy.list</field>
+        <field name="model">upt.sla.policy</field>
+        <field name="arch" type="xml">
+            <list string="Politiques SLA">
+                <field name="name"/>
+                <field name="is_default"/>
+                <field name="calendar_id"/>
+                <field name="at_risk_threshold"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upt_sla_policy_view_form" model="ir.ui.view">
+        <field name="name">upt.sla.policy.form</field>
+        <field name="model">upt.sla.policy</field>
+        <field name="arch" type="xml">
+            <form string="Politique SLA">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="is_default"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="calendar_id"/>
+                            <field name="at_risk_threshold"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Délais par priorité" name="sla_lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="priority"/>
+                                    <field name="response_hours" widget="float_time"/>
+                                    <field name="resolution_hours" widget="float_time"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upt_sla_policy_action" model="ir.actions.act_window">
+        <field name="name">Politiques SLA</field>
+        <field name="res_model">upt.sla.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

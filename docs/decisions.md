@@ -36,3 +36,26 @@ Ce document consigne les choix techniques structurants pris face aux modules nat
 ## ADR-007 : Stratégie Git — branche unique `main` et versions par tags
 - **Contexte :** À partir de la v0.2.0, le développement en mono-développeur/binôme avec cycle court rend la gestion multi-branches (`main` + `develop`) source de frictions inutiles.
 - **Décision :** Tout le travail s'effectue directement sur la branche unique `main`. Aucune autre branche (`develop`, `feature/*`, `fix/*`) n'est créée. Les versions livrées sont marquées par des tags Git (`v0.1.0`, `v0.2.0`, etc.) sur un état propre et testé de `main`.
+
+## ADR-008 : Transitions d'étapes contrôlées par méthodes (`upt_helpdesk`)
+- **Contexte :** Le CdC §4.2 impose des transitions contrôlées (technicien obligatoire à l'affectation, motif à la réouverture, résolution et décision SAV à la clôture).
+- **Décision :** Glisser-déposer Kanban désactivé (`records_draggable="false"`), statusbar non cliquable, transitions uniquement via méthodes `action_*()` autorisées par clé de contexte `upt_allow_stage_change` dans `write()`.
+
+## ADR-009 : `sla_status` non stocké mais filtrable, alertes par cron idempotent
+- **Contexte :** Le statut SLA (`ok`, `at_risk`, `late`, `met`, `breached`) dépend de l'heure courante pour les tickets ouverts.
+- **Décision :** Champ calculé `store=False` pour rester exact à l'instant T, complété par `_search_sla_status` pour les filtres « À risque » (seuil % configurable, défaut 80 %) et « En retard ». Un cron toutes les 15 min alerte de façon idempotente via `at_risk_notified` et `late_notified` (remis à zéro en cas de recalcul d'échéance). Notifications internes via `message_post` (aucun serveur SMTP configuré en dev).
+
+## ADR-010 : Type de ticket modélisé en `upt.ticket.type`
+- **Contexte :** Le CdC §4.2 demande un type configurable incluant la réclamation client.
+- **Décision :** Modèle `upt.ticket.type` (8 entrées de config) avec drapeau `is_complaint` pour appliquer AC-12 sans coder les libellés en dur.
+
+## ADR-011 : Couverture stockée évaluée à `date_declared` (`contract` reporté)
+- **Contexte :** La couverture d'un ticket ne doit pas changer rétroactivement si la garantie de l'équipement expire ensuite ; `upt_contract` n'existe pas encore en `v0.2.0`.
+- **Décision :** `coverage` (`warranty` / `billable`) est `compute` + `store=True` + `readonly=False`, dépendant uniquement de `(equipment_id, date_declared)` via `equipment.is_warranty_valid_at(date_declared)`. Modification manuelle restreinte à `group_upt_manager` dans `write()`. Point d'extension `_selection_coverage` / `_get_coverage_value` prévu pour `upt_contract`.
+
+## ADR-012 : Contrainte serveur `site_id` / `client_id` dans `upt_core`
+- **Contexte :** En `v0.1.0`, seul un `@api.onchange` protégeait `site_id`.
+- **Décision :** Contrainte `@api.constrains('site_id', 'client_id')` ajoutée dans `upt_core` `v0.1.1` : `site_id` doit être un contact enfant de `client_id` ou `client_id` lui-même.
+
+## ADR-013 : Deux échéances SLA depuis `date_declared`, sans pause en attente
+- **Décision :** Calculer `sla_response_deadline` et `sla_resolution_deadline` en heures ouvrées (`resource.calendar.plan_hours`) depuis `date_declared` (création et changement de priorité : un ticket ancien peut devenir immédiatement `late`, comportement voulu). Le respect du SLA est évalué avec `response_date` et `resolution_date` (pas `close_date`). Pas de pause SLA sur `waiting_customer` / `waiting_parts` (hors MVP, CdC §2.5).

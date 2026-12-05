@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Utilisateur technicien de démonstration -->
+        <record id="demo_user_technician" model="res.users">
+            <field name="name">Karim Benali (Technicien)</field>
+            <field name="login">karim.tech</field>
+            <field name="email">karim.benali@uptime-service.ma</field>
+            <field name="groups_id" eval="[(6, 0, [ref('upt_core.group_upt_technician')])]"/>
+        </record>
+
+        <record id="demo_user_manager" model="res.users">
+            <field name="name">Salma Idrissi (Responsable SAV)</field>
+            <field name="login">salma.manager</field>
+            <field name="email">salma.idrissi@uptime-service.ma</field>
+            <field name="groups_id" eval="[(6, 0, [ref('upt_core.group_upt_manager')])]"/>
+        </record>
+
+        <!-- 6 tickets de démonstration réalistes sur les équipements marocains -->
+        <record id="demo_ticket_1" model="upt.ticket">
+            <field name="subject">Défaut haute pression compresseur VRV</field>
+            <field name="client_id" ref="upt_core.demo_client_hotel_atlas"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_vrv_daikin"/>
+            <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_breakdown"/>
+            <field name="priority">2</field>
+            <field name="responsible_id" ref="demo_user_manager"/>
+            <field name="technician_id" ref="demo_user_technician"/>
+            <field name="stage_id" ref="upt_helpdesk.stage_assigned"/>
+            <field name="description">Alarme E4 affichée sur l'unité extérieure Terrasse Nord.</field>
+        </record>
+
+        <record id="demo_ticket_2" model="upt.ticket">
+            <field name="subject">Arrêt groupe électrogène secours bloc opératoire</field>
+            <field name="client_id" ref="upt_core.demo_client_clinique_amal"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_ge_caterpillar"/>
+            <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_urgent"/>
+            <field name="priority">3</field>
+            <field name="responsible_id" ref="demo_user_manager"/>
+            <field name="technician_id" ref="demo_user_technician"/>
+            <field name="stage_id" ref="upt_helpdesk.stage_in_progress"/>
+            <field name="description">Refus de démarrage lors du test hebdomadaire.</field>
+        </record>
+
+        <record id="demo_ticket_3" model="upt.ticket">
+            <field name="subject">Réclamation fuite huile après révision</field>
+            <field name="client_id" ref="upt_core.demo_client_usine_tanger"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_compresseur_atlas"/>
+            <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_complaint"/>
+            <field name="priority">2</field>
+            <field name="responsible_id" ref="demo_user_manager"/>
+            <field name="stage_id" ref="upt_helpdesk.stage_qualified"/>
+            <field name="complaint_reason">Fuite constatée 48h après remplacement du joint d'arbre.</field>
+        </record>
+
+        <record id="demo_ticket_4" model="upt.ticket">
+            <field name="subject">Bruit anormal pompe surpresseur</field>
+            <field name="client_id" ref="upt_core.demo_client_hotel_atlas"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_pompe_grundfos"/>
+            <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_breakdown"/>
+            <field name="priority">1</field>
+            <field name="responsible_id" ref="demo_user_manager"/>
+            <field name="stage_id" ref="upt_helpdesk.stage_new"/>
+            <field name="description">Vibrations importantes détectées en local chaufferie.</field>
+        </record>
+
+        <record id="demo_ticket_5" model="upt.ticket">
+            <field name="subject">Manque fluide frigorigène chiller Carrier</field>
+            <field name="client_id" ref="upt_core.demo_client_supermarche_agadir"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_chiller_carrier"/>
+            <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_part_return"/>
+            <field name="priority">1</field>
+            <field name="responsible_id" ref="demo_user_manager"/>
+            <field name="technician_id" ref="demo_user_technician"/>
+            <field name="stage_id" ref="upt_helpdesk.stage_waiting_parts"/>
+            <field name="description">Attente livraison détendeur électronique de rechange.</field>
+        </record>
+
+        <record id="demo_ticket_6" model="upt.ticket">
+            <field name="subject">Contrôle paramètres régulation VRV</field>
+            <field name="client_id" ref="upt_core.demo_client_hotel_atlas"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_vrv_daikin"/>
+            <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_information"/>
+            <field name="priority">0</field>
+            <field name="responsible_id" ref="demo_user_manager"/>
+            <field name="technician_id" ref="demo_user_technician"/>
+            <field name="stage_id" ref="upt_helpdesk.stage_closed"/>
+            <field name="resolution">Consignes ajustées et explications transmises au responsable technique.</field>
+            <field name="satisfaction_rating">5</field>
+        </record>
+    </data>
+</odoo>

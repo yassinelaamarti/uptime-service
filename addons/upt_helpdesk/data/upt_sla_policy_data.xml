@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="sla_policy_default" model="upt.sla.policy">
+            <field name="name">Politique SLA Standard Uptime</field>
+            <field name="is_default" eval="True"/>
+            <field name="at_risk_threshold">80</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="sla_line_critical" model="upt.sla.line">
+            <field name="policy_id" ref="sla_policy_default"/>
+            <field name="priority">3</field>
+            <field name="response_hours">1.0</field>
+            <field name="resolution_hours">4.0</field>
+        </record>
+        <record id="sla_line_high" model="upt.sla.line">
+            <field name="policy_id" ref="sla_policy_default"/>
+            <field name="priority">2</field>
+            <field name="response_hours">2.0</field>
+            <field name="resolution_hours">8.0</field>
+        </record>
+        <record id="sla_line_normal" model="upt.sla.line">
+            <field name="policy_id" ref="sla_policy_default"/>
+            <field name="priority">1</field>
+            <field name="response_hours">4.0</field>
+            <field name="resolution_hours">24.0</field>
+        </record>
+        <record id="sla_line_low" model="upt.sla.line">
+            <field name="policy_id" ref="sla_policy_default"/>
+            <field name="priority">0</field>
+            <field name="response_hours">8.0</field>
+            <field name="resolution_hours">72.0</field>
+        </record>
+    </data>
+</odoo>

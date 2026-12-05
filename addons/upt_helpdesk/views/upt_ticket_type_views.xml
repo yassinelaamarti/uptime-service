@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_ticket_type_view_list" model="ir.ui.view">
+        <field name="name">upt.ticket.type.list</field>
+        <field name="model">upt.ticket.type</field>
+        <field name="arch" type="xml">
+            <list string="Types de tickets">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_complaint"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upt_ticket_type_view_form" model="ir.ui.view">
+        <field name="name">upt.ticket.type.form</field>
+        <field name="model">upt.ticket.type</field>
+        <field name="arch" type="xml">
+            <form string="Type de ticket">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="is_complaint"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upt_ticket_type_action" model="ir.actions.act_window">
+        <field name="name">Types de tickets</field>
+        <field name="res_model">upt.ticket.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

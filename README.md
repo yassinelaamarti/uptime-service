@@ -28,9 +28,13 @@ Plateforme de gestion de la maintenance et du SAV d'équipements HVAC et industr
 5. Accéder à Odoo sur `http://localhost:8069`.
 
 ## Addons
-- `upt_core` (`v0.1.0`) : équipements clients (héritage `maintenance.equipment`), catégories HVAC/industrielles, garanties (statut calculé stocké, vérification à date, cron d'alerte idempotent), sécurité (`group_upt_*`, ACL, Record Rules).
+- `upt_core` (`v0.1.1`) : équipements clients (héritage `maintenance.equipment`), catégories HVAC/industrielles, garanties (statut calculé stocké, vérification à date, cron d'alerte idempotent), cohérence site/client, sécurité (`group_upt_*`, ACL, Record Rules).
+- `upt_helpdesk` (`v0.2.0`) : tickets SAV (`TCK/YYYY/XXXX`), workflow en 8 étapes contrôlées, types configurables (dont réclamations AC-12), couverture à la date de déclaration (AC-11), double SLA ouvré (`resource.calendar`) + cron 15 min idempotent.
 
 ## Documentation
+- [État d'avancement](docs/ETAT.md)
+- [Cahier des charges](docs/cahier_des_charges.md)
 - [Rapport Phase 1](docs/phase1_rapport.md)
 - [Architecture technique](docs/architecture.md)
 - [Décisions d'architecture (ADR)](docs/decisions.md)
+- [Plan de recette](docs/recette.md)
