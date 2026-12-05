@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_contract_view_list" model="ir.ui.view">
+        <field name="name">upt.contract.list</field>
+        <field name="model">upt.contract</field>
+        <field name="arch" type="xml">
+            <list string="Contrats de maintenance">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="coverage_type"/>
+                <field name="visit_frequency"/>
+                <field name="used_interventions"/>
+                <field name="included_interventions"/>
+                <field name="remaining_interventions"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'expired'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upt_contract_view_form" model="ir.ui.view">
+        <field name="name">upt.contract.form</field>
+        <field name="model">upt.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contrat de maintenance">
+                <header>
+                    <button name="action_activate" string="Activer" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_expire" string="Expirer" type="object"
+                            invisible="state != 'active'"/>
+                    <button name="action_cancel" string="Annuler" type="object"
+                            invisible="state not in ('draft', 'active')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,expired,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Client &amp; Période">
+                            <field name="client_id" readonly="state != 'draft'"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end" readonly="state == 'cancelled'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Couverture &amp; Quotas">
+                            <field name="coverage_type" readonly="state == 'cancelled'"/>
+                            <field name="visit_frequency" readonly="state == 'cancelled'"/>
+                            <field name="included_interventions"/>
+                            <field name="used_interventions"/>
+                            <field name="remaining_interventions"/>
+                            <field name="annual_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Équipements couverts" name="lines_page">
+                            <field name="line_ids" readonly="state == 'cancelled'">
+                                <list editable="bottom">
+                                    <field name="equipment_id"
+                                           domain="[('client_id', '=', parent.client_id)]"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Plans préventifs" name="plans_page">
+                            <field name="plan_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="intervention_type_id"/>
+                                    <field name="technician_id"/>
+                                    <field name="lead_days"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Conditions tarifaires" name="terms_page">
+                            <field name="pricing_terms" placeholder="Conditions tarifaires, pénalités, exclusions..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="upt_contract_view_search" model="ir.ui.view">
+        <field name="name">upt.contract.search</field>
+        <field name="model">upt.contract</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher des contrats">
+                <field name="name"/>
+                <field name="client_id"/>
+                <filter string="Actifs" name="active_contracts" domain="[('state', '=', 'active')]"/>
+                <filter string="Préventif et correctif" name="full_coverage"
+                        domain="[('coverage_type', '=', 'preventive_corrective')]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
+                    <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="upt_contract_action" model="ir.actions.act_window">
+        <field name="name">Contrats de maintenance</field>
+        <field name="res_model">upt.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un contrat de maintenance
+            </p>
+            <p>
+                Définissez les équipements couverts, le quota d'interventions et la fréquence préventive.
+            </p>
+        </field>
+    </record>
+</odoo>

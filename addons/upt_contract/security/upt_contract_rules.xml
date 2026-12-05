@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="upt_contract_rule_sales" model="ir.rule">
+            <field name="name">Uptime : commercial — accès contrats</field>
+            <field name="model_id" ref="model_upt_contract"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('upt_core.group_upt_sales_user'))]"/>
+        </record>
+
+        <record id="upt_contract_rule_manager" model="ir.rule">
+            <field name="name">Uptime : responsable — accès complet contrats</field>
+            <field name="model_id" ref="model_upt_contract"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('upt_core.group_upt_manager'))]"/>
+        </record>
+
+        <record id="upt_contract_rule_company" model="ir.rule">
+            <field name="name">Uptime : multi-société contrats</field>
+            <field name="model_id" ref="model_upt_contract"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+    </data>
+</odoo>

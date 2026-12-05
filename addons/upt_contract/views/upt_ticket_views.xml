@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_ticket_view_form_contract" model="ir.ui.view">
+        <field name="name">upt.ticket.form.contract</field>
+        <field name="model">upt.ticket</field>
+        <field name="inherit_id" ref="upt_helpdesk.upt_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='coverage']" position="after">
+                <field name="contract_id" readonly="stage_code == 'closed' or not is_upt_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -54,3 +54,7 @@ flowchart TD
 ## 7. Architecture de `upt_stock` (v0.4.0-alpha)
 - **Pièces & stock :** `upt.intervention.line` enrichi (`line_type` : prestation / pièce / retour, `product_id`, `free_qty`, `return_reason`). Contrôle de `free_qty` avant validation ; transfert unique idempotent (`picking_id`) vers « Consommation interventions », mouvement inverse (`return_picking_id`) pour les retours motivés.
 - **Devis & réapprovisionnement :** Bouton « Créer un devis » (`sale.order` brouillon, TVA 20 %) réservé aux commerciaux/managers et bloqué si couverture non facturable. Règles `stock.warehouse.orderpoint` configurées en démo.
+
+## 8. Architecture de `upt_contract` (v0.4.0)
+- **Modèles :** `upt.contract` (`CTR/YYYY/XXXX`), `upt.contract.line`, `upt.maintenance.plan` et `upt.maintenance.schedule` avec contrainte SQL `unique(contract_id, equipment_id, due_date)`.
+- **Préventif & couverture :** Cron quotidien idempotent générant les interventions préventives éligibles (`AC-09`). Extension de `upt.ticket` ajoutant la couverture `'contract'` avec décompte dynamique du quota et repli automatique vers `'warranty'` / `'billable'`.

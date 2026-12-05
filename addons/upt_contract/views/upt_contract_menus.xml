@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_upt_contracts"
+              name="Contrats"
+              parent="upt_core.menu_upt_root"
+              action="upt_contract_action"
+              sequence="22"/>
+
+    <menuitem id="menu_upt_preventive_plans"
+              name="Plans préventifs"
+              parent="upt_core.menu_upt_root"
+              action="upt_maintenance_plan_action"
+              sequence="24"/>
+
+    <menuitem id="menu_upt_preventive_schedules"
+              name="Échéances préventives"
+              parent="upt_core.menu_upt_root"
+              action="upt_maintenance_schedule_action"
+              sequence="26"/>
+</odoo>

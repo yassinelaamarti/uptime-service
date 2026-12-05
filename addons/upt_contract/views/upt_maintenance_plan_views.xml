@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_maintenance_plan_view_list" model="ir.ui.view">
+        <field name="name">upt.maintenance.plan.list</field>
+        <field name="model">upt.maintenance.plan</field>
+        <field name="arch" type="xml">
+            <list string="Plans de maintenance préventive">
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="intervention_type_id"/>
+                <field name="technician_id"/>
+                <field name="lead_days"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upt_maintenance_plan_view_form" model="ir.ui.view">
+        <field name="name">upt.maintenance.plan.form</field>
+        <field name="model">upt.maintenance.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan de maintenance préventive">
+                <header>
+                    <button name="action_generate_schedules" string="Générer les échéances"
+                            type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="contract_id"/>
+                        </group>
+                        <group>
+                            <field name="intervention_type_id"/>
+                            <field name="technician_id"/>
+                            <field name="lead_days"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Échéances préventives" name="schedules">
+                            <field name="schedule_ids">
+                                <list editable="bottom">
+                                    <field name="equipment_id"/>
+                                    <field name="due_date"/>
+                                    <field name="intervention_id"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'pending'"
+                                           decoration-success="state == 'generated'"
+                                           decoration-muted="state == 'cancelled'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upt_maintenance_schedule_view_list" model="ir.ui.view">
+        <field name="name">upt.maintenance.schedule.list</field>
+        <field name="model">upt.maintenance.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Échéances préventives">
+                <field name="contract_id"/>
+                <field name="plan_id"/>
+                <field name="equipment_id"/>
+                <field name="due_date"/>
+                <field name="intervention_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'pending'"
+                       decoration-success="state == 'generated'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upt_maintenance_plan_action" model="ir.actions.act_window">
+        <field name="name">Plans préventifs</field>
+        <field name="res_model">upt.maintenance.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="upt_maintenance_schedule_action" model="ir.actions.act_window">
+        <field name="name">Échéances préventives</field>
+        <field name="res_model">upt.maintenance.schedule</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

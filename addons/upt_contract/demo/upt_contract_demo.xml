@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_contract_hotel_atlas" model="upt.contract">
+            <field name="client_id" ref="upt_core.demo_client_hotel_atlas"/>
+            <field name="date_start">2026-01-01</field>
+            <field name="date_end">2026-12-31</field>
+            <field name="coverage_type">preventive_corrective</field>
+            <field name="included_interventions">4</field>
+            <field name="visit_frequency">semiannual</field>
+            <field name="annual_amount">24000.0</field>
+            <field name="pricing_terms">2 visites préventives semestrielles + 4 dépannages correctifs inclus (pièces facturées hors garantie).</field>
+            <field name="state">active</field>
+            <field name="line_ids" eval="[
+                (0, 0, {'equipment_id': ref('upt_core.demo_eqp_vrv_daikin'), 'notes': 'Centrale VRV Terrasse Nord'}),
+                (0, 0, {'equipment_id': ref('upt_core.demo_eqp_pompe_grundfos'), 'notes': 'Surpresseur Chaufferie'})
+            ]"/>
+        </record>
+
+        <record id="demo_plan_hotel_atlas" model="upt.maintenance.plan">
+            <field name="name">Plan Préventif Semestriel Hôtel Atlas</field>
+            <field name="contract_id" ref="demo_contract_hotel_atlas"/>
+            <field name="intervention_type_id" ref="upt_field_service.intervention_type_preventive"/>
+            <field name="technician_id" ref="upt_helpdesk.demo_user_technician"/>
+            <field name="lead_days">14</field>
+        </record>
+
+        <function model="upt.maintenance.plan" name="action_generate_schedules">
+            <value eval="[ref('demo_plan_hotel_atlas')]"/>
+        </function>
+    </data>
+</odoo>
