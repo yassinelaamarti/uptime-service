@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_upt_intervention" model="ir.actions.report">
+        <field name="name">Bon d'intervention</field>
+        <field name="model">upt.intervention</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upt_field_service.report_intervention_document</field>
+        <field name="report_file">upt_field_service.report_intervention_document</field>
+        <field name="print_report_name">'Bon_Intervention_%s' % (object.name.replace('/', '_'))</field>
+        <field name="binding_model_id" ref="model_upt_intervention"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_intervention_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="mb-3">
+                            Bon d'intervention : <span t-field="doc.name"/>
+                        </h2>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Client :</strong> <span t-field="doc.client_id.name"/><br/>
+                                <strong>Équipement :</strong> <span t-field="doc.equipment_id.name"/>
+                                (<span t-field="doc.equipment_id.code"/>)<br/>
+                                <t t-if="doc.equipment_id.serial_no">
+                                    <strong>N° de série :</strong> <span t-field="doc.equipment_id.serial_no"/><br/>
+                                </t>
+                                <strong>Lieu :</strong> <span t-field="doc.location"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Type :</strong> <span t-field="doc.intervention_type_id.name"/><br/>
+                                <strong>État :</strong> <span t-field="doc.state"/><br/>
+                                <strong>Technicien :</strong> <span t-field="doc.technician_id.name"/><br/>
+                                <t t-if="doc.ticket_id">
+                                    <strong>Ticket associé :</strong> <span t-field="doc.ticket_id.name"/><br/>
+                                </t>
+                                <strong>Temps passé :</strong> <span t-esc="'%.2f h' % (doc.duration_hours or 0.0)"/>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 p-2 border rounded">
+                            <strong>Diagnostic :</strong>
+                            <p class="mb-1" t-field="doc.diagnostic"/>
+                            <strong>Travaux réalisés :</strong>
+                            <p class="mb-0" t-field="doc.work_done"/>
+                        </div>
+
+                        <t t-if="doc.line_ids">
+                            <h4>Prestations &amp; Lignes</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Désignation</th>
+                                        <th class="text-end">Quantité</th>
+                                        <th class="text-end">PU</th>
+                                        <th class="text-end">Sous-total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.line_ids" t-as="line">
+                                        <td><span t-field="line.name"/></td>
+                                        <td class="text-end"><span t-field="line.quantity"/></td>
+                                        <td class="text-end"><span t-field="line.unit_price"/></td>
+                                        <td class="text-end"><span t-field="line.subtotal"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="text-end fw-bold mb-3">
+                                Coût total : <span t-field="doc.total_cost"/> <span t-field="doc.currency_id.symbol"/>
+                            </div>
+                        </t>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Validation Responsable :</strong><br/>
+                                <t t-if="doc.validated_by_id">
+                                    <span t-field="doc.validated_by_id.name"/>
+                                    le <span t-field="doc.validated_date"/>
+                                </t>
+                                <t t-else="">En attente de validation</t>
+                            </div>
+                            <div class="col-6 text-end small text-muted">
+                                <strong>Mentions légales société :</strong><br/>
+                                <span t-field="doc.company_id.name"/><br/>
+                                <t t-if="doc.company_id.company_registry">
+                                    ICE : <span t-field="doc.company_id.company_registry"/>
+                                </t>
+                                <t t-if="doc.company_id.upt_rc">
+                                    | RC : <span t-field="doc.company_id.upt_rc"/>
+                                </t>
+                                <t t-if="doc.company_id.upt_if">
+                                    | IF : <span t-field="doc.company_id.upt_if"/>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_upt_interventions"
+              name="Interventions"
+              parent="upt_core.menu_upt_root"
+              action="upt_intervention_action"
+              sequence="18"/>
+
+    <menuitem id="menu_upt_intervention_types"
+              name="Types d'intervention"
+              parent="upt_core.menu_upt_config"
+              action="upt_intervention_type_action"
+              sequence="50"/>
+</odoo>

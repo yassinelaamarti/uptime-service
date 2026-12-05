@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Mentions légales Maroc de démonstration sur la société principale -->
+        <record id="base.main_company" model="res.company">
+            <field name="company_registry">001548963000042</field>
+            <field name="upt_rc">RC-CASABLANCA-412890</field>
+            <field name="upt_if">45891234</field>
+        </record>
+
+        <record id="demo_intervention_1" model="upt.intervention">
+            <field name="ticket_id" ref="upt_helpdesk.demo_ticket_1"/>
+            <field name="client_id" ref="upt_core.demo_client_hotel_atlas"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_vrv_daikin"/>
+            <field name="technician_id" ref="upt_helpdesk.demo_user_technician"/>
+            <field name="intervention_type_id" ref="upt_field_service.intervention_type_diagnostic"/>
+            <field name="location">Terrasse Nord - Bloc A</field>
+            <field name="state">assigned</field>
+        </record>
+
+        <record id="demo_intervention_2" model="upt.intervention">
+            <field name="ticket_id" ref="upt_helpdesk.demo_ticket_2"/>
+            <field name="client_id" ref="upt_core.demo_client_clinique_amal"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_ge_caterpillar"/>
+            <field name="technician_id" ref="upt_helpdesk.demo_user_technician"/>
+            <field name="intervention_type_id" ref="upt_field_service.intervention_type_repair"/>
+            <field name="location">Sous-sol - Local Énergie</field>
+            <field name="diagnostic">Relais de démarrage oxydé et batterie faible.</field>
+            <field name="work_done">Remplacement du relais et charge de batterie.</field>
+            <field name="duration_hours">2.5</field>
+            <field name="state">completed</field>
+        </record>
+
+        <record id="demo_intervention_3" model="upt.intervention">
+            <field name="ticket_id" ref="upt_helpdesk.demo_ticket_5"/>
+            <field name="client_id" ref="upt_core.demo_client_supermarche_agadir"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_chiller_carrier"/>
+            <field name="technician_id" ref="upt_helpdesk.demo_user_technician"/>
+            <field name="intervention_type_id" ref="upt_field_service.intervention_type_corrective"/>
+            <field name="location">Local Froid Principal</field>
+            <field name="state">in_progress</field>
+        </record>
+
+        <record id="demo_intervention_4" model="upt.intervention">
+            <field name="ticket_id" ref="upt_helpdesk.demo_ticket_6"/>
+            <field name="client_id" ref="upt_core.demo_client_hotel_atlas"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_vrv_daikin"/>
+            <field name="technician_id" ref="upt_helpdesk.demo_user_technician"/>
+            <field name="intervention_type_id" ref="upt_field_service.intervention_type_inspection"/>
+            <field name="location">Terrasse Nord</field>
+            <field name="diagnostic">Contrôle des températures de soufflage et reprise.</field>
+            <field name="work_done">Réglage loi d'eau et test de bascule.</field>
+            <field name="duration_hours">1.5</field>
+            <field name="state">validated</field>
+            <field name="validated_by_id" ref="upt_helpdesk.demo_user_manager"/>
+        </record>
+    </data>
+</odoo>

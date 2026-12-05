@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Technicien : uniquement ses interventions -->
+        <record id="upt_intervention_rule_technician" model="ir.rule">
+            <field name="name">Uptime : technicien — ses interventions uniquement</field>
+            <field name="model_id" ref="model_upt_intervention"/>
+            <field name="domain_force">[('technician_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('upt_core.group_upt_technician'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Responsable (implique technicien) : règle explicite tous accès -->
+        <record id="upt_intervention_rule_manager" model="ir.rule">
+            <field name="name">Uptime : responsable — toutes les interventions</field>
+            <field name="model_id" ref="model_upt_intervention"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('upt_core.group_upt_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Lignes d'intervention : technicien sur ses interventions, responsable sur tout -->
+        <record id="upt_intervention_line_rule_technician" model="ir.rule">
+            <field name="name">Uptime : technicien — lignes de ses interventions</field>
+            <field name="model_id" ref="model_upt_intervention_line"/>
+            <field name="domain_force">[('intervention_id.technician_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('upt_core.group_upt_technician'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="upt_intervention_line_rule_manager" model="ir.rule">
+            <field name="name">Uptime : responsable — toutes les lignes d'intervention</field>
+            <field name="model_id" ref="model_upt_intervention_line"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('upt_core.group_upt_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Multi-société -->
+        <record id="upt_intervention_rule_company" model="ir.rule">
+            <field name="name">Uptime : multi-société interventions</field>
+            <field name="model_id" ref="model_upt_intervention"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+    </data>
+</odoo>

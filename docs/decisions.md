@@ -59,3 +59,11 @@ Ce document consigne les choix techniques structurants pris face aux modules nat
 
 ## ADR-013 : Deux échéances SLA depuis `date_declared`, sans pause en attente
 - **Décision :** Calculer `sla_response_deadline` et `sla_resolution_deadline` en heures ouvrées (`resource.calendar.plan_hours`) depuis `date_declared` (création et changement de priorité : un ticket ancien peut devenir immédiatement `late`, comportement voulu). Le respect du SLA est évalué avec `response_date` et `resolution_date` (pas `close_date`). Pas de pause SLA sur `waiting_customer` / `waiting_parts` (hors MVP, CdC §2.5).
+
+## ADR-014 : Exclusion de `hr` dans `upt_field_service`
+- **Contexte :** Le CdC §5.1 liste `hr` comme dépendance indicative de `upt_field_service`.
+- **Décision :** `depends = ['upt_core', 'upt_helpdesk']` sans `hr`. Les techniciens sont des `res.users` appartenant à `upt_core.group_upt_technician` ; aucun champ `hr.employee` n'est requis au MVP.
+
+## ADR-015 : Mentions légales Maroc sur `res.company` sans doublon `l10n_ma`
+- **Contexte :** Le bon d'intervention exige ICE, RC et IF (CdC §1.5). Après inspection de `base` et `l10n_ma` dans l'image 18.0, `l10n_ma` réutilise `res.company.company_registry` comme ICE (et dépend de `account`, non installé en `v0.3.0`).
+- **Décision :** Réutiliser `company_registry` pour l'ICE (sans créer de doublon) et ajouter uniquement `upt_rc` et `upt_if` sur `res.company`. Les mentions sont affichées sur le bon d'intervention PDF QWeb.

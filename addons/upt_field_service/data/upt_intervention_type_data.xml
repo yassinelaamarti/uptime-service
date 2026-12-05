@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="intervention_type_diagnostic" model="upt.intervention.type">
+            <field name="name">Diagnostic</field>
+            <field name="code">diagnostic</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="intervention_type_repair" model="upt.intervention.type">
+            <field name="name">Réparation</field>
+            <field name="code">repair</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="intervention_type_installation" model="upt.intervention.type">
+            <field name="name">Installation</field>
+            <field name="code">installation</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="intervention_type_preventive" model="upt.intervention.type">
+            <field name="name">Préventive</field>
+            <field name="code">preventive</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="intervention_type_corrective" model="upt.intervention.type">
+            <field name="name">Corrective</field>
+            <field name="code">corrective</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="intervention_type_inspection" model="upt.intervention.type">
+            <field name="name">Contrôle technique</field>
+            <field name="code">inspection</field>
+            <field name="sequence">60</field>
+        </record>
+    </data>
+</odoo>

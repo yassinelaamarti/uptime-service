@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upt_ticket_view_form_field_service" model="ir.ui.view">
+        <field name="name">upt.ticket.form.field.service</field>
+        <field name="model">upt.ticket</field>
+        <field name="inherit_id" ref="upt_helpdesk.upt_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_interventions" type="object"
+                        class="oe_stat_button" icon="fa-wrench">
+                    <field name="intervention_count" widget="statinfo" string="Interventions"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
