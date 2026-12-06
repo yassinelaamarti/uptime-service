@@ -75,3 +75,9 @@ Ce document consigne les choix techniques structurants pris face aux modules nat
 
 ## ADR-017 : Priorité de couverture contrat et anti-doublon préventif (`upt_contract`)
 - **Décision :** Lorsqu'un équipement est couvert à `date_declared` par un contrat actif de type `preventive_corrective` disposant d'un quota restant (`used < included_interventions`), la couverture du ticket passe à `contract` (décompte automatique du quota). Les contrats `preventive` ne couvrent que les visites planifiées. À épuisement du quota, la couverture retombe sur `warranty` puis `billable`. L'unicité des visites préventives (AC-09) repose sur une contrainte SQL `(contract_id, equipment_id, due_date)` et un cron idempotent. HORS CDC : facturation récurrente automatique des contrats (non demandée au MVP).
+
+## ADR-018 : Gardes serveur systématiques sur les actions sensibles (`audit_securite`)
+- **Décision :** Chaque transition réservée au responsable (`action_retire`/`action_set_draft` équipement, `action_qualify`/`action_assign`/`action_close` ticket, `action_assign` intervention, `_process_stock_movements_on_validate`) est contrôlée côté serveur via `has_group('upt_core.group_upt_manager')` et testée dans `test_security_audit.py`.
+
+## ADR-019 : Reprise CSV autonome via XML-RPC (`scripts/import_data.py`)
+- **Décision :** Import en bibliothèque standard Python uniquement (`csv`, `xmlrpc.client`, `argparse`) avec déduplication par nom normalisé (client), `default_code` (pièce) et `serial_no` (équipement), mode `--dry-run` et rapport d'erreurs `import_report.csv` tolérant aux pannes par ligne.

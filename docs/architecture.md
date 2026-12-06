@@ -25,7 +25,6 @@ flowchart TD
     resource["resource"] --> upt_helpdesk
     upt_core --> upt_field_service["upt_field_service (P0)"]
     upt_helpdesk --> upt_field_service
-    hr["hr"] --> upt_field_service
     upt_field_service --> upt_stock["upt_stock (P1)"]
     upt_field_service --> upt_contract["upt_contract (P1)"]
     upt_field_service --> upt_portal["upt_portal (P2)"]
