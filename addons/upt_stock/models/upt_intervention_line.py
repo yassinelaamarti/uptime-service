@@ -30,6 +30,8 @@ class UptInterventionLine(models.Model):
     free_qty = fields.Float(
         string='Quantité libre',
         compute='_compute_free_qty',
+        # compute_sudo=True justifié : lecture informative du stock libre sans imposer
+        # les droits complets stock.group_stock_user aux commerciaux ou techniciens.
         compute_sudo=True,
     )
     return_reason = fields.Text(

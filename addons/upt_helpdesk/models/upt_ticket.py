@@ -556,10 +556,18 @@ class UptTicket(models.Model):
             vals.update(extra_vals)
         return self.with_context(upt_allow_stage_change=True).write(vals)
 
+    def _check_manager_role(self, action_label):
+        if not self.env.is_superuser() and not self.env.user.has_group('upt_core.group_upt_manager'):
+            raise AccessError(
+                _("Seul le responsable Maintenance & SAV est autorisé à %s.", action_label)
+            )
+
     def action_qualify(self):
+        self._check_manager_role(_("qualifier un ticket"))
         return self._transition_to('upt_helpdesk.stage_qualified', {'new'})
 
     def action_assign(self):
+        self._check_manager_role(_("affecter un ticket"))
         for ticket in self:
             if not ticket.technician_id:
                 raise UserError(_("Veuillez affecter un technicien avant de valider l'affectation."))
@@ -606,6 +614,7 @@ class UptTicket(models.Model):
         return True
 
     def action_close(self):
+        self._check_manager_role(_("clôturer un ticket"))
         for ticket in self:
             if not ticket.resolution or not ticket.resolution.strip():
                 raise UserError(_("Impossible de clôturer le ticket sans résolution renseignée."))

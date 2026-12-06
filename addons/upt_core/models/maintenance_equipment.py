@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class MaintenanceEquipment(models.Model):
@@ -269,9 +269,13 @@ class MaintenanceEquipment(models.Model):
         self.write({'state': 'out_of_service'})
 
     def action_retire(self):
+        if not self.env.is_superuser() and not self.env.user.has_group('upt_core.group_upt_manager'):
+            raise AccessError(_("Seul le responsable Maintenance & SAV peut retirer un équipement."))
         self.write({'state': 'retired'})
 
     def action_set_draft(self):
+        if not self.env.is_superuser() and not self.env.user.has_group('upt_core.group_upt_manager'):
+            raise AccessError(_("Seul le responsable Maintenance & SAV peut remettre un équipement en brouillon."))
         self.write({'state': 'draft'})
 
     # ------------------------------------------------------------------

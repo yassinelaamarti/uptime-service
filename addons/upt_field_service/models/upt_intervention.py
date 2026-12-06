@@ -270,6 +270,10 @@ class UptIntervention(models.Model):
         return self.with_context(upt_allow_state_change=True).write(vals)
 
     def action_assign(self):
+        if not self.env.is_superuser() and not self.env.user.has_group('upt_core.group_upt_manager'):
+            raise AccessError(
+                _("Seul le responsable Maintenance & SAV peut affecter une intervention.")
+            )
         for inter in self:
             if not inter.technician_id:
                 raise UserError(_("Veuillez sélectionner un technicien avant d'affecter l'intervention."))

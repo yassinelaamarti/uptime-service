@@ -100,6 +100,8 @@ class UptIntervention(models.Model):
 
     def _process_stock_movements_on_validate(self):
         """Génère de façon idempotente la sortie de consommation et le retour éventuel."""
+        if not self.env.is_superuser() and not self.env.user.has_group('upt_core.group_upt_manager'):
+            raise AccessError(_("Seul le responsable Maintenance & SAV peut déclencher les mouvements de stock."))
         consumption_loc = self.env.ref('upt_stock.stock_location_intervention_consumption')
         for inter in self:
             warehouse = inter._get_source_warehouse()

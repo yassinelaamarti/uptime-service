@@ -133,6 +133,8 @@ class UptContract(models.Model):
     ]
 
     def _compute_quota_usage(self):
+        # sudo() justifié : décompte global du quota consommé sur upt.ticket
+        # indépendamment des Record Rules technicien.
         grouped = self.env['upt.ticket'].sudo()._read_group(
             domain=[('contract_id', 'in', self.ids), ('coverage', '=', 'contract')],
             groupby=['contract_id'],
