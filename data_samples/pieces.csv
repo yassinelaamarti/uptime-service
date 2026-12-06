@@ -1,0 +1,8 @@
+default_code,name,type,is_storable,list_price,standard_price
+IMP-PCE-001,Pressostat HP/BP Danfoss KP15,consu,1,680.0,420.0
+IMP-PCE-002,Carte régulation Carel pCO5+,consu,1,3950.0,2600.0
+IMP-PCE-003,Ventilateur condenseur EBM 450mm,consu,1,1450.0,980.0
+IMP-PCE-004,Contacteur triphasé Schneider LC1D25,consu,1,390.0,230.0
+IMP-PCE-005,Fluide frigorigène R410A (bouteille 10kg),consu,1,2200.0,1550.0
+IMP-PCE-002,Carte régulation doublon volontaire,consu,1,3950.0,2600.0
+,Pièce invalide sans référence,consu,1,100.0,50.0

@@ -1,0 +1,8 @@
+name,serial_no,client_name,site_name,category_name,brand,model,warranty_start_date,warranty_date,state
+Centrale Eau Glacée Trane RTAF,IMP-SN-2026-001,Atlas Froid Industrie SA,Entrepôt Sidi Maarouf - Froid,Groupe froid,Trane,RTAF-160,2026-01-01,2027-12-31,active
+VRV Mitsubishi City Multi,IMP-SN-2026-002,Palais des Congrès Rabat SARL,,Climatisation,Mitsubishi Electric,PURY-P400,2025-05-01,2027-05-01,active
+Groupe Électrogène Perkins 350kVA,IMP-SN-2026-003,Clinique Ibn Sina Fès,,Groupe électrogène,Perkins,P350-3,2024-01-01,2025-12-31,active
+Compresseur Kaeser CSD 75,IMP-SN-2026-004,Société Laitière du Souss SA,,Compresseur,Kaeser,CSD-75,2026-03-01,2028-03-01,active
+Pompe Chilled Water Wilo Stratos,IMP-SN-2026-005,Atlas Froid Industrie SA,Entrepôt Sidi Maarouf - Froid,Pompe,Wilo,Stratos-MAXO,2026-02-01,2028-02-01,active
+Centrale Trane Doublon Série,IMP-SN-2026-001,Atlas Froid Industrie SA,,Groupe froid,Trane,RTAF-160,2026-01-01,2027-12-31,active
+Équipement Dates Invalides,IMP-SN-BAD-999,Palais des Congrès Rabat SARL,,Climatisation,Daikin,VRV-IV,2027-06-01,2026-01-01,active

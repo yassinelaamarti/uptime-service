@@ -18,8 +18,9 @@ filestore/
 sessions/
 *.log
 
-# Sauvegardes
+# Sauvegardes & rapports d'import
 backups/
+import_report.csv
 *.sql
 *.dump
 *.tar.gz

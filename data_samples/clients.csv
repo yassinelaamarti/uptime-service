@@ -1,0 +1,8 @@
+name,is_company,street,city,phone,email,parent_name
+Atlas Froid Industrie SA,1,Zone Industrielle Sidi Maarouf Lot 14,Casablanca,+212 522 97 10 20,contact@atlasfroid.ma,
+Entrepôt Sidi Maarouf - Froid,0,Lot 14 Bâtiment B,Casablanca,+212 522 97 10 21,site@atlasfroid.ma,Atlas Froid Industrie SA
+Palais des Congrès Rabat SARL,1,Avenue Mohammed V,Rabat,+212 537 70 45 10,technique@palais-rabat.ma,
+Société Laitière du Souss SA,1,Route de Taroudant Km 8,Agadir,+212 528 24 11 00,maintenance@laitiere-souss.ma,
+Clinique Ibn Sina Fès,1,Boulevard Allal Ben Abdellah,Fès,+212 535 62 33 44,sav@clinique-ibnsina.ma,
+  atlas   froid industrie sa ,1,Zone Industrielle,Casablanca,+212 522 97 10 20,dup@atlasfroid.ma,
+,1,Adresse sans nom,Marrakech,,,
