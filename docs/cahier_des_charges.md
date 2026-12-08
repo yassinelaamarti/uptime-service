@@ -359,7 +359,6 @@ Ces livrables démontrent la capacité à cadrer, paramétrer, migrer et faire v
 | `scripts/import_data.py` + `data_samples/` | Import CSV de clients, équipements et pièces avec contrôle des doublons et rapport d'erreurs |
 | `docs/recette.md` | Scénarios de recette : étapes, résultat attendu, résultat obtenu, statut |
 | `docs/user_guide.md` | Guide utilisateur par rôle (responsable, technicien, magasinier) |
-| Vidéo de démonstration | 3 minutes : panne → ticket → intervention → pièces → facture |
 
 Exemple de scénario de recette : « Un équipement sous garantie tombe en panne : le ticket est créé, la couverture « garantie » est détectée, l'intervention est générée sans facturation, la pièce est sortie du stock. »
 
@@ -402,7 +401,7 @@ Le PFE commençant en janvier, l'essentiel est livré avant le 1er janvier.
 | S2 | 5 – 11 déc | `upt_helpdesk` : tickets SAV et pannes, workflow, priorités, SLA avec calendrier ouvré, notifications ; tests SLA | v0.2.0 : tickets et SLA |
 | S3 | 12 – 18 déc | `upt_field_service` : interventions, planning, vue calendrier, bon d'intervention PDF | v0.3.0 : cycle d'intervention complet |
 | S4 | 19 – 25 déc | `upt_stock` (pièces, devis, facture) et `upt_contract` (contrats, préventif anti-doublons) | v0.4.0 : stock, facturation, contrats |
-| S5 | 26 déc – 1er jan | Reprise de données, recette, guide de paramétrage, AS-IS/TO-BE, audit sécurité, README, vidéo | v1.0.0-beta démontrable |
+| S5 | 26 déc – 1er jan | Reprise de données, recette, guide de paramétrage, AS-IS/TO-BE, audit sécurité, README, captures d'écran | v1.0.0-beta démontrable |
 
 MVP à démontrer vers le 12 décembre : créer un équipement avec sa garantie, créer un ticket, affecter un technicien, créer une intervention avec diagnostic, clôturer l'intervention et le ticket avec un historique complet.
 
@@ -417,7 +416,6 @@ Après le 1er janvier (en parallèle du PFE, au rythme possible) : portail clien
 | Planning serré avec le PFE | Version utile dès fin décembre ; extensions après |
 | Chevauchement avec le natif (`maintenance`) | Analyse dès S1 ; choix justifiés dans `decisions.md` |
 | Dépendance à un module absent | Vérifier chaque module avant de l'ajouter à `depends` |
-| Code généré non compris | Relecture de chaque diff, tests rédigés par toi sur les règles critiques |
 | Doublons de visites préventives | Contrainte d'unicité et test dédié |
 | Fuite de données | Record Rules, tests d'isolation, `sudo()` justifié |
 | Perte de temps sur Docker | Compose figé dès S1, sauvegardes régulières |
@@ -439,33 +437,19 @@ docker compose exec odoo odoo -d upt_dev -i upt_core --stop-after-init
 docker compose exec odoo odoo -d upt_dev -u upt_core --stop-after-init
 ```
 
-Adapter les noms de service et de base à ton `docker-compose.yml`, et sauvegarder avant toute opération sensible.
+Branche unique `main` : voir `ADR-007` dans [`docs/decisions.md`](decisions.md).
 
-## 15. GitHub, livrables et CV
+Adapter les noms de service et de base au fichier `docker-compose.yml` utilisé, et sauvegarder avant toute opération sensible.
+
+## 15. GitHub et livrables
 
 Dépôt : `uptime-service`. Description : « Odoo 18 Community app for HVAC and industrial equipment maintenance and after-sales service: tickets, interventions, spare parts, contracts and warranties. »
 
-Livrables finaux : README avec captures, cahier des charges, architecture, schéma de données, installation Docker, documentation de chaque addon, recette, guide utilisateur, vidéo.
+Livrables finaux : README avec captures, cahier des charges, architecture, schéma de données, installation Docker, documentation de chaque addon, recette, guide utilisateur.
 
 Versions : v0.1.0 core · v0.2.0 tickets et SLA · v0.3.0 interventions · v0.4.0 stock, facturation, contrats · v1.0.0-beta recette et reprise de données · v1.0.0 stable.
 
-Formulation CV (à n'ajouter qu'avec des commits réels) :
-
-> Uptime Service – Maintenance HVAC et industrielle sur Odoo 18 Community | 2026 – En cours
->
-> Odoo 18 Community, Python, PostgreSQL, XML, QWeb, Docker
->
-> Conception et développement de modules Odoo (équipements, tickets SLA, interventions, contrats, stock) avec sécurité par groupes et règles d'accès. Mise en œuvre type intégrateur : paramétrage, reprise de données CSV, plan de recette et guide utilisateur.
-
-## 16. Plan d'action des trois premiers jours
-
-| Jour | Tâches |
-|---|---|
-| Jour 1 | Créer le dépôt `uptime-service`, installer Docker, démarrer Odoo 18 Community et PostgreSQL, créer `upt_dev`, lister les modules disponibles |
-| Jour 2 | Générer `docs/architecture.md` et `docs/decisions.md`, comparer `maintenance.equipment` et `maintenance.request`, valider les dépendances, définir le jeu de données de démo HVAC |
-| Jour 3 | Squelette de `upt_core` : extension de l'équipement, séquence, vues, ACL, Record Rules, installation, test, premier commit |
-
-## 17. Références
+## 16. Références
 
 - Documentation développeur Odoo 18 : odoo.com/documentation/18.0/developer.html (ORM, sécurité, tests).
 - Code source : github.com/odoo/odoo, branche 18.0.
