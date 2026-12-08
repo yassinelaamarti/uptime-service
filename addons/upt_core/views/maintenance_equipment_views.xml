@@ -113,6 +113,9 @@
             </xpath>
             <xpath expr="//filter[@name='under_maintenance']" position="after">
                 <separator/>
+                <filter string="Équipements clients Uptime" name="clients_only"
+                        domain="[('client_id', '!=', False)]"/>
+                <separator/>
                 <filter string="Sous garantie" name="warranty_valid"
                         domain="[('warranty_status', '=', 'valid')]"/>
                 <filter string="Garantie expirée" name="warranty_expired"
@@ -143,6 +146,7 @@
         <field name="name">Équipements clients</field>
         <field name="res_model">maintenance.equipment</field>
         <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_clients_only': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Créer un nouvel équipement client

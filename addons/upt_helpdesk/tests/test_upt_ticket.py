@@ -394,6 +394,8 @@ class TestUptHelpdesk(TransactionCase):
         action = self.eq_a.action_view_tickets()
         self.assertEqual(action['res_model'], 'upt.ticket')
         self.assertEqual(action['domain'], [('equipment_id', '=', self.eq_a.id)])
+        eq_arch = self.Equipment.get_view(view_type='form')['arch']
+        self.assertIn('action_view_tickets', eq_arch)
 
 
 def fields_now_minus(days=0):

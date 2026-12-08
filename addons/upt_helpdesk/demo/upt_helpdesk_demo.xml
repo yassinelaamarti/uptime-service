@@ -58,6 +58,7 @@
             <field name="equipment_id" ref="upt_core.demo_eqp_pompe_grundfos"/>
             <field name="ticket_type_id" ref="upt_helpdesk.ticket_type_breakdown"/>
             <field name="priority">1</field>
+            <field name="date_declared" eval="(DateTime.now() - relativedelta(days=5)).strftime('%Y-%m-%d %H:%M:%S')"/>
             <field name="responsible_id" ref="demo_user_manager"/>
             <field name="stage_id" ref="upt_helpdesk.stage_new"/>
             <field name="description">Vibrations importantes détectées en local chaufferie.</field>

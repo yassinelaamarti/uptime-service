@@ -174,6 +174,8 @@ class TestUptFieldService(TransactionCase):
         self.ticket_a.action_resolve()
         self.assertEqual(self.ticket_a.stage_code, 'resolved')
         self.assertEqual(self.ticket_a.intervention_count, 1)
+        tck_arch = self.Ticket.get_view(view_type='form')['arch']
+        self.assertIn('action_view_interventions', tck_arch)
 
     def test_06_intervention_lines_and_total_cost(self):
         inter = self.Intervention.create({

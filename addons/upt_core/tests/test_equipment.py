@@ -1,4 +1,5 @@
 from datetime import date, timedelta
+import re
 
 from psycopg2 import IntegrityError
 
@@ -233,3 +234,25 @@ class TestUptEquipment(TransactionCase):
         # Cas invalide 3 : changement de client en laissant l'ancien site
         with self.assertRaises(ValidationError):
             eq_child.write({'client_id': other_client.id})
+
+    # ------------------------------------------------------------------
+    # 6. Groupes Uptime visibles dans le formulaire utilisateur (sans debug)
+    # ------------------------------------------------------------------
+    def test_08_uptime_groups_visible_in_user_form(self):
+        self.env['res.groups']._update_user_groups_view()
+        users_form_id = self.env.ref('base.view_users_form').id
+        user_view_arch = self.env['res.users'].get_view(view_id=users_form_id, view_type='form')['arch']
+        self.assertIn('Uptime Service', user_view_arch)
+        sel_matches = re.findall(r'name="(sel_groups_[\d_]+)"', user_view_arch)
+        visible_group_ids = set()
+        for field_name in sel_matches:
+            visible_group_ids.update(int(x) for x in field_name.replace('sel_groups_', '').split('_'))
+        for xmlid in (
+            'upt_core.group_upt_technician',
+            'upt_core.group_upt_stock_user',
+            'upt_core.group_upt_sales_user',
+            'upt_core.group_upt_manager',
+            'upt_core.group_upt_admin',
+        ):
+            grp = self.env.ref(xmlid)
+            self.assertIn(grp.id, visible_group_ids, f"Groupe {xmlid} non exposé en sélection visible.")

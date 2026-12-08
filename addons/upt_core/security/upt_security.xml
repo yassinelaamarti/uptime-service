@@ -1,9 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="module_category_uptime_service" model="ir.module.category">
+    <!-- Catégorie parente visible sur le formulaire utilisateur sans mode développeur -->
+    <record id="module_category_uptime_root" model="ir.module.category">
         <field name="name">Uptime Service</field>
         <field name="description">Gestion de la maintenance et du SAV d'équipements HVAC et industriels</field>
         <field name="sequence">25</field>
+    </record>
+
+    <record id="module_category_uptime_service" model="ir.module.category">
+        <field name="name">Maintenance &amp; SAV</field>
+        <field name="parent_id" ref="module_category_uptime_root"/>
+        <field name="description">Accès hiérarchique technicien / responsable / administrateur Uptime</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="module_category_uptime_stock" model="ir.module.category">
+        <field name="name">Stock SAV</field>
+        <field name="parent_id" ref="module_category_uptime_root"/>
+        <field name="description">Accès magasinier Uptime Service</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="module_category_uptime_sales" model="ir.module.category">
+        <field name="name">Ventes &amp; Contrats SAV</field>
+        <field name="parent_id" ref="module_category_uptime_root"/>
+        <field name="description">Accès commercial Uptime Service</field>
+        <field name="sequence">30</field>
     </record>
 
     <!-- Groupes métier Uptime Service (imbriqués et articulés avec maintenance) -->
@@ -16,14 +38,14 @@
 
     <record id="group_upt_stock_user" model="res.groups">
         <field name="name">Magasinier</field>
-        <field name="category_id" ref="module_category_uptime_service"/>
+        <field name="category_id" ref="module_category_uptime_stock"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         <field name="comment">Consultation des équipements et gestion des pièces de rechange.</field>
     </record>
 
     <record id="group_upt_sales_user" model="res.groups">
         <field name="name">Commercial</field>
-        <field name="category_id" ref="module_category_uptime_service"/>
+        <field name="category_id" ref="module_category_uptime_sales"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         <field name="comment">Consultation des équipements pour devis et contrats.</field>
     </record>

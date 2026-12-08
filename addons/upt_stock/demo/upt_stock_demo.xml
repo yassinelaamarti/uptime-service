@@ -93,5 +93,30 @@
             <field name="quantity">1.0</field>
             <field name="unit_price">1850.0</field>
         </record>
+
+        <!-- Intervention facturable validée avec pièce sortie du stock + devis TVA 20 % -->
+        <record id="demo_intervention_5_billable_done" model="upt.intervention">
+            <field name="ticket_id" ref="upt_helpdesk.demo_ticket_5"/>
+            <field name="client_id" ref="upt_core.demo_client_supermarche_agadir"/>
+            <field name="equipment_id" ref="upt_core.demo_eqp_chiller_carrier"/>
+            <field name="technician_id" ref="upt_helpdesk.demo_user_technician"/>
+            <field name="intervention_type_id" ref="upt_field_service.intervention_type_repair"/>
+            <field name="location">Local Froid Principal</field>
+            <field name="diagnostic">Filtre déshydrateur colmaté provoquant une baisse de débit.</field>
+            <field name="work_done">Remplacement filtre déshydrateur et tirage au vide.</field>
+            <field name="duration_hours">2.0</field>
+            <field name="state">completed</field>
+            <field name="line_ids" eval="[
+                (0, 0, {'line_type': 'service', 'name': 'Main d\'œuvre dépannage frigorifique', 'quantity': 2.0, 'unit_price': 350.0}),
+                (0, 0, {'line_type': 'part', 'product_id': ref('demo_part_filtre'), 'name': 'Filtre déshydrateur Castel 3/8', 'quantity': 1.0, 'unit_price': 170.0})
+            ]"/>
+        </record>
+
+        <function model="upt.intervention" name="action_validate">
+            <value eval="[ref('demo_intervention_5_billable_done')]"/>
+        </function>
+        <function model="upt.intervention" name="action_create_sale_order">
+            <value eval="[ref('demo_intervention_5_billable_done')]"/>
+        </function>
     </data>
 </odoo>

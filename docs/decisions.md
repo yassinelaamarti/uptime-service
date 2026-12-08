@@ -81,3 +81,7 @@ Ce document consigne les choix techniques structurants pris face aux modules nat
 
 ## ADR-019 : Reprise CSV autonome via XML-RPC (`scripts/import_data.py`)
 - **Décision :** Import en bibliothèque standard Python uniquement (`csv`, `xmlrpc.client`, `argparse`) avec déduplication par nom normalisé (client), `default_code` (pièce) et `serial_no` (équipement), mode `--dry-run` et rapport d'erreurs `import_report.csv` tolérant aux pannes par ligne.
+
+## ADR-020 : Visibilité des groupes Uptime sur le formulaire utilisateur et filtrage des équipements démo natifs
+- **Décision 1 (Groupes UI) :** Odoo masque hors mode développeur les catégories non linéaires (cases à cocher). Une catégorie racine « Uptime Service » porte donc 3 sous-catégories linéaires (`Maintenance & SAV` pour technicien ⊂ responsable ⊂ admin, `Stock SAV` pour magasinier, `Ventes & Contrats SAV` pour commercial) afin d'exposer les 5 rôles en listes déroulantes sans mode développeur.
+- **Décision 2 (Équipements natifs) :** Ajout du filtre par défaut `clients_only` (`[('client_id', '!=', False)]`) sur l'action `upt_core.upt_equipment_action` pour masquer les équipements de démo IT natifs (`maintenance`) sans altérer leurs données.

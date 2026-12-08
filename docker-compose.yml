@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: upt_db
+    container_name: ${UPT_DB_CONTAINER:-upt_db}
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -18,7 +18,7 @@ services:
 
   odoo:
     image: odoo:18.0@sha256:0bd79cf07f59105c5697667c2241b86447e99c6adb036200df0e4e295785bdf3
-    container_name: upt_odoo
+    container_name: ${UPT_ODOO_CONTAINER:-upt_odoo}
     restart: unless-stopped
     depends_on:
       db:
