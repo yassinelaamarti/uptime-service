@@ -21,10 +21,23 @@ sessions/
 # Sauvegardes & rapports d'import
 backups/
 import_report.csv
+logs/
 *.sql
 *.dump
 *.tar.gz
 *.zip
+
+# Documents privés (jamais suivis ni publiés)
+docs/apprendre/
+docs/maitrise/
+docs/linkedin/
+docs/_prive/
+docs/ETAT.md
+docs/phase1_rapport.md
+docs/phase3a_rapport.md
+docs/recette_guide.md
+docs/publication.md
+docs/cahier_des_charges.pdf
 
 # IDE & OS
 .vscode/
